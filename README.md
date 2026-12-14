@@ -6,7 +6,7 @@ A laptop-style desktop built with HTML, CSS, JavaScript and SVG. Click a folder 
 
 [Projects](https://anuragpathak1234.github.io/#projects) · [About](https://anuragpathak1234.github.io/#about) · [Résumé](https://anuragpathak1234.github.io/Anurag-Pathak.pdf) · [Contact](https://anuragpathak1234.github.io/#contact)
 
-The window can be moved, minimized and maximized. On phones, use the sidebar button or the dock to navigate. The browser remembers only the display theme.
+The window can be moved, minimized and maximized. Hover over folders and projects for a hint, or turn off the smart cursor from **View**. On phones, tap a folder once or use the dock to navigate. The browser saves the theme and cursor preferences locally. Pointer positions stay in memory and are never logged or sent anywhere.
 
 ## What runs in the browser
 

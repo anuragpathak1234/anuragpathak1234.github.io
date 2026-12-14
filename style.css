@@ -285,3 +285,28 @@ noscript a{text-decoration:underline}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
+/* Keep a native hit point. Text fields, controls and drag handles use system cursors. */
+#cursor,.cursor-wave{position:fixed;z-index:20;pointer-events:none;user-select:none;display:none}
+.maximized [data-drag]{cursor:default}
+@media(max-width:625px){[data-drag]{cursor:default}}
+@media(prefers-reduced-motion:no-preference) and (forced-colors:none){
+ .smart.mouse body{cursor:url("./art/arrow.svg") 2 2,auto}
+ .smart.mouse :is(.file-item,.shortcut-item){cursor:url("./art/arrow.svg") 2 2,pointer}
+ .smart.mouse :is(.console,.intro h1,.intro p,.info p,.summary p,.bio p){cursor:text}
+ .smart #cursor{display:block;left:0;top:0;width:0;height:0;--tone:63 141 255}
+ #cursor[data-tone=violet]{--tone:156 105 255}
+ #cursor[data-tone=coral]{--tone:245 127 73}
+ #cursor[data-tone=red]{--tone:250 83 94}
+ #cursor[data-tone=mint]{--tone:35 199 159}
+ #cursor::before,.smart .cursor-wave{display:block;content:"";position:absolute;width:34px;height:34px;margin:-17px;border-radius:50%;border:1.5px solid rgb(var(--tone,78 140 255) / .78);background:rgb(var(--tone,78 140 255) / .1);box-shadow:0 0 0 1px #ffffff80,0 0 14px rgb(var(--tone,78 140 255) / .28)}
+ #cursor::before{box-sizing:border-box;transition:scale .15s,opacity .15s,border-color .14s;opacity:.42;scale:.74}
+ #cursor.active::before{scale:1.08;opacity:1}
+ #cursor.moving::before{scale:.87}
+ #cursor-tip{position:absolute;left:17px;bottom:11px;display:flex;align-items:center;gap:7px;background:linear-gradient(115deg,#232843fa,#12152bf5);color:#fff;border-radius:16px;border:1px solid #ffffff4d;padding:5px 11px 5px 9px;white-space:nowrap;box-shadow:0 3px 12px #11153438;font:600 12px/1.4 DM,system-ui,sans-serif;animation:tip-in .13s .09s both}
+ #cursor-tip .ico{color:rgb(var(--tone));filter:brightness(1.35);width:15px;height:15px;stroke-width:2}
+ #cursor.left #cursor-tip{left:auto;right:16px}
+ #cursor.below #cursor-tip{bottom:auto;top:24px}
+ .smart .cursor-wave{position:fixed;animation:press-wave .36s ease-out both}
+ @keyframes tip-in{from{opacity:0;transform:translateY(3px) scale(.94)}to{opacity:1;transform:none}}
+ @keyframes press-wave{from{scale:.38;opacity:1}to{scale:1.7;opacity:0}}
+}

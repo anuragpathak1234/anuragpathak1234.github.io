@@ -10,10 +10,11 @@
 <meta property="og:description" content="Explore two working projects in computer vision and graph algorithms.">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="./fonts/space-grotesk.ttf" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="./style.css?v=desktop1">
+<link rel="stylesheet" href="./style.css?v=desktop2">
 <script src="./examples.js" defer></script>
 <script src="./portfolio.js" defer></script>
-<script src="./desktop.js" defer></script>
+<script src="./desktop.js?v=desktop2" defer></script>
+<script src="./cursor.js" defer></script>
 <link rel="preload" href="./art/alpenglow.webp" as="image">
 </head>
 <body>
@@ -206,6 +207,7 @@
         <div class="summary">
           <h3>Explore</h3><p>Click or tap a folder once. Open Projects for the interactive demos. Use Back to return to the folder.</p>
           <h3>Window controls</h3><p>Drag the title bar to move the window. The red button closes it, yellow minimizes it and green changes its size. Select Home in the dock to return.</p>
+          <h3>Smart cursor</h3><p>Hover over a folder or project for a preview hint. On a laptop, use View to turn the smart cursor on or off.</p>
           <h3>Shortcuts</h3><p>Press Ctrl or ⌘ + K to search. Escape dismisses menus. The terminal understands <code>help</code>, <code>ls</code> and <code>open projects</code>.</p>
         </div>
       </section>
@@ -231,6 +233,9 @@
   <div class="search-head"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#search"/></svg><input type="search" placeholder="Search files and projects" aria-label="Search files and projects" id="find"><button type="button" data-action="cancel" class="icon-btn" title="Close search" aria-label="Close search"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#close"/></svg></button></div>
   <div id="matches"></div>
 </dialog>
+<div id="cursor" aria-hidden="true" hidden>
+  <div id="cursor-tip"><svg class="ico"><use/></svg><span></span></div>
+</div>
 <noscript>Use <a href="./Anurag-Pathak.pdf">my résumé</a> or <a href="https://github.com/anuragpathak1234">GitHub</a> for a text version of the portfolio.</noscript>
 </body>
 </html>

@@ -30,7 +30,7 @@
     minimize:"Minimize window", close:"Close window", search:"Search portfolio" };
   const menus = {
     file:["projects","resume","search","close"],
-    view:["grid","list","theme","maximize","minimize"],
+    view:["grid","list","theme","cursor","maximize","minimize"],
     go:["home","about","projects","practice","contact","terminal"],
     help:["help","contact"]
   };
@@ -71,6 +71,11 @@
     for (const mode of ["grid","list"]) {
       q('.layout [data-action="'+mode+'"]').setAttribute("aria-pressed",String(list === (mode === "list")));
     }
+  }
+  function smartCursor(enabled) {
+    document.documentElement.classList.toggle("smart", enabled);
+    tools.cursor = enabled ? "Turn off smart cursor" : "Turn on smart cursor";
+    try { localStorage.setItem("ap-cursor", enabled ? "on" : "off"); } catch {}
   }
   function updateUrl(page) {
     const suffix = page === "home" ? "" : "#" + page;
@@ -179,6 +184,7 @@
     back, forward:()=>{ if (index < trail.length-1) show(trail[++index],false); },
     sidebar:()=>box.classList.toggle("show-side"), search:searchFiles,
     theme:()=>theme(!document.documentElement.classList.contains("night")),
+    cursor:()=>smartCursor(!document.documentElement.classList.contains("smart")),
     cancel:()=>search.close(),
     copy:async()=>{
       const link = "https://anuragpathak1234.github.io/";
@@ -299,6 +305,9 @@
   let dark=false;
   try { dark=localStorage.getItem("ap-theme")==="dark"; } catch {}
   theme(dark);
+  let cursor = true;
+  try { cursor=localStorage.getItem("ap-cursor")!=="off"; } catch {}
+  smartCursor(cursor);
   layout(false);
   const initial=currentHash();
   if (subprojects.includes(initial)) show("projects");
