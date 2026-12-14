@@ -5,52 +5,111 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Anurag Pathak · Machine learning and software projects</title>
 <meta name="description" content="Computer science student at Lovely Professional University. Draw a digit, explore an ML failure and compare routes on a virtual campus.">
-<meta name="theme-color" content="#fafbf8">
+<meta name="theme-color" content="#282853">
 <meta property="og:title" content="Anurag Pathak · Interactive portfolio">
 <meta property="og:description" content="Explore two working projects in computer vision and graph algorithms.">
 <link rel="icon" href="./mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="./fonts/space-grotesk.ttf" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=desktop1">
 <script src="./examples.js" defer></script>
 <script src="./portfolio.js" defer></script>
+<script src="./desktop.js" defer></script>
+<link rel="preload" href="./art/alpenglow.webp" as="image">
 </head>
-<body id="top">
-<header class="wrap">
-  <a class="brand" href="#top"><img src="./mark.svg" alt="" width="37" height="37"><span>Anurag Pathak</span></a>
-  <nav aria-label="Main">
-    <a href="#work">Projects</a><a href="https://github.com/anuragpathak1234">GitHub</a>
-    <a class="contact" href="https://www.linkedin.com/in/anurag-pathak-690bb4381">LinkedIn</a>
+<body>
+<div class="wallpaper"></div>
+<header class="menubar">
+  <button class="wordmark" data-open="home" aria-label="Anurag Pathak, home">
+    <svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>
+    Anurag Pathak
+  </button>
+  <nav aria-label="Desktop menus">
+    <button data-menu="file" aria-expanded="false">File</button>
+    <button data-menu="view" aria-expanded="false">View</button>
+    <button data-menu="go" aria-expanded="false">Go</button>
+    <button data-menu="help" aria-expanded="false">Help</button>
   </nav>
+  <div class="utilities">
+    <button type="button" data-action="search" class="icon-btn" title="Search portfolio" aria-label="Search portfolio"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#search"/></svg></button>
+    <button type="button" data-action="theme" class="icon-btn" title="Switch to dark mode" aria-label="Switch to dark mode"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#moon"/></svg></button>
+    <time id="clock" title="Time in India"></time>
+  </div>
 </header>
-<main>
-  <section class="hero wrap">
-    <div>
-      <div class="kicker">Open to internships</div>
-      <h1>Anurag<br>Pathak<span>.</span></h1>
-      <p>I’m a computer science student at Lovely Professional University. I’m looking for internships in machine learning and software engineering.</p>
-      <div class="actions"><a class="solid" href="#work">Try my projects</a><a class="outline" href="./Anurag-Pathak.pdf">View résumé</a></div>
+<div id="popover" class="popover" hidden></div>
+<main class="desktop" id="desktop">
+  <div class="shortcuts" aria-label="Desktop shortcuts">
+    <button type="button" data-open="projects" class="shortcut-item" aria-label="Projects"><span aria-hidden="true" class="folder fold-blue"><i></i><b><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#code"/></svg></b></span><span class="name">Projects</span></button>
+<button type="button" data-open="resume" class="shortcut-item" aria-label="Résumé.pdf"><span class="paper" aria-hidden="true"><i></i><b>PDF</b></span><span class="name">Résumé.pdf</span></button>
+<button type="button" data-open="terminal" class="shortcut-item" aria-label="Terminal"><span class="app app-terminal" aria-hidden="true"><i>&gt;_</i></span><span class="name">Terminal</span></button>
+
+  </div>
+  <section class="window" id="window" aria-label="Portfolio files">
+    <div class="traffic" data-drag>
+      <button data-action="close" aria-label="Close window" title="Close window">×</button>
+      <button data-action="minimize" aria-label="Minimize window" title="Minimize window">−</button>
+      <button data-action="maximize" aria-label="Maximize window" title="Maximize window">+</button>
     </div>
-    <figure class="art">
-      <svg id="sculpture" viewBox="0 0 540 435" role="img" aria-label="Pixel heights from an 8 by 8 handwritten digit"></svg>
-      <figcaption>
-        <div><strong>Handwritten digits</strong><small>Block height shows ink density</small></div>
-        <div id="selector" class="group" role="group" aria-label="Choose an image">
-          <button aria-pressed="true">5</button><button aria-pressed="false">8</button>
-          <button aria-pressed="false">3</button><button aria-pressed="false">7</button>
+    <aside id="sidebar">
+      <div class="side-label">Favorites</div>
+      <button type="button" data-open="home" class="side-item" aria-label="Home"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#home"/></svg><span class="name">Home</span></button>
+<button type="button" data-open="projects" class="side-item" aria-label="Projects"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#folder"/></svg><span class="name">Projects</span></button>
+<button type="button" data-open="about" class="side-item" aria-label="About Me"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#about"/></svg><span class="name">About Me</span></button>
+<button type="button" data-open="practice" class="side-item" aria-label="Practice"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#code"/></svg><span class="name">Practice</span></button>
+<button type="button" data-open="resume" class="side-item" aria-label="Résumé"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#resume"/></svg><span class="name">Résumé</span></button>
+
+      <div class="side-label">Connect</div>
+      <a href="https://github.com/anuragpathak1234" target="_blank" rel="noopener noreferrer" class="side-item" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#github"/></svg><span class="name">GitHub</span></a>
+<a href="https://www.linkedin.com/in/anurag-pathak-690bb4381" target="_blank" rel="noopener noreferrer" class="side-item" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#linkedin"/></svg><span class="name">LinkedIn</span></a>
+<button type="button" data-open="contact" class="side-item" aria-label="Contact"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#mail"/></svg><span class="name">Contact</span></button>
+
+    </aside>
+    <div class="toolbar" data-drag>
+      <button type="button" data-action="sidebar" class="icon-btn" title="Toggle sidebar" aria-label="Toggle sidebar"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#panel"/></svg></button>
+      <button type="button" data-action="back" class="icon-btn" title="Back" aria-label="Back"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#left"/></svg></button>
+      <button type="button" data-action="forward" class="icon-btn" title="Forward" aria-label="Forward"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#right"/></svg></button>
+      <span id="location" aria-live="polite">Home</span>
+      <div class="layout" role="group" aria-label="Folder layout">
+        <button type="button" data-action="grid" class="icon-btn" title="Icon view" aria-label="Icon view"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#grid"/></svg></button>
+        <button type="button" data-action="list" class="icon-btn" title="List view" aria-label="List view"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#list"/></svg></button>
+      </div>
+      <button type="button" data-action="search" class="icon-btn" title="Find a file" aria-label="Find a file"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#search"/></svg></button>
+    </div>
+    <div class="pane" id="pane" tabindex="-1">
+      <section data-page="home" class="home-page">
+        <div class="welcome">
+          <div class="intro">
+            <span class="available">Open to internships</span>
+            <h1>Anurag Pathak</h1>
+            <p>Computer Science at LPU<br>Machine learning &amp; algorithms</p>
+          </div>
         </div>
-      </figcaption>
-    </figure>
-  </section>
-  <div id="work" class="wrap">
-    <div class="divider"><h2>Selected projects</h2><span>Live experiments</span></div>
-    <article id="digitlens" class="project">
+        <div class="section-title"><h2>Quick access</h2><span>4 items</span></div>
+        <div class="file-grid"><button type="button" data-open="projects" class="file-item" aria-label="Projects"><span aria-hidden="true" class="folder fold-blue"><i></i><b><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#code"/></svg></b></span><span class="name">Projects</span></button>
+<button type="button" data-open="about" class="file-item" aria-label="About Me"><span aria-hidden="true" class="folder fold-coral"><i></i><b><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#about"/></svg></b></span><span class="name">About Me</span></button>
+<button type="button" data-open="practice" class="file-item" aria-label="Practice"><span aria-hidden="true" class="folder fold-purple"><i></i><b><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#terminal"/></svg></b></span><span class="name">Practice</span></button>
+<button type="button" data-open="resume" class="file-item" aria-label="Résumé.pdf"><span class="paper" aria-hidden="true"><i></i><b>PDF</b></span><span class="name">Résumé.pdf</span></button>
+</div>
+      </section>
+      <section data-page="projects" hidden>
+        <div class="section-title"><h2>Featured projects</h2><span>2 items</span></div>
+        <div class="file-grid project-files">
+          <button class="file-item" data-open="digitlens"><span class="preview digit-preview"><svg id="tile-digit" viewBox="0 0 80 80" aria-hidden="true"></svg></span><span class="name">DigitLens</span><span class="meta">Python · Machine learning</span></button>
+          <button class="file-item" data-open="campusroute"><span class="preview map-preview"><svg id="tile-route" viewBox="0 0 340 220" aria-hidden="true"></svg></span><span class="name">CampusRoute</span><span class="meta">C++ · Pathfinding</span></button>
+        </div>
+        <div class="section-title"><h2>More to explore</h2></div>
+        <div class="resources">
+          <button type="button" data-open="practice" class="" ><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#code"/></svg>Algorithm practice<svg class="ico" aria-hidden="true"><use href="./art/icons.svg#right"/></svg></button>
+          <a href="https://github.com/anuragpathak1234/anuragpathak1234/tree/main/daily-projects" target="_blank" rel="noopener noreferrer" class="" ><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#folder"/></svg>Daily GitHub projects<svg class="ico" aria-hidden="true"><use href="./art/icons.svg#external"/></svg></a>
+        </div>
+      </section>
+<article data-page="digitlens" hidden class="project">
       <div class="info">
         <div class="eyebrow">Python · NumPy · scikit-learn</div>
         <h3>DigitLens</h3>
         <p class="question">What makes a 5 look like a 9?</p>
         <p>Shift this digit one pixel right and four of its five closest matches change to nines. Turn on alignment and the model compares three positions before voting.</p>
         <p>Across 360 held-out images, the shift cut accuracy from <strong>98.33% to 58.61%</strong>. Alignment restored the original score on this test.</p>
-        <div class="actions"><a class="solid" href="./digitlens/">Draw a digit</a><a class="under" href="https://github.com/anuragpathak1234/anuragpathak1234/tree/main/digitlens">Code &amp; results</a></div>
+        <div class="actions"><a class="solid" href="./digitlens/">Draw a digit</a><a class="under" target="_blank" rel="noopener noreferrer" href="https://github.com/anuragpathak1234/anuragpathak1234/tree/main/digitlens">Code &amp; results</a></div>
       </div>
       <div class="experiment">
         <div class="tabs" role="group" aria-label="Digit experiment" id="stages">
@@ -63,14 +122,14 @@
         <div class="micro">Nearest training images</div><div id="neighbors"></div>
       </div>
     </article>
-    <article id="campusroute" class="project">
+<article data-page="campusroute" hidden class="project">
       <div class="info">
         <div class="eyebrow">C++17 · Dijkstra’s algorithm</div>
         <h3>CampusRoute</h3>
         <p class="question">Would you walk six extra steps to avoid a crowd?</p>
-        <p>A crowded square costs five points on this fictional campus. Other squares cost one. Change the conditions to see when the cheapest route also becomes the shortest.</p>
+        <p>On this fictional campus, orange squares cost five points. Other squares cost one. The purple square marks stairs.</p>
         <p>The C++ solver agreed with an independent Bellman–Ford implementation in <strong>1,500 comparisons</strong> across 500 random maps.</p>
-        <div class="actions"><a class="solid" href="https://github.com/anuragpathak1234/2D-ARRAY">View the code</a><a class="under" href="https://github.com/anuragpathak1234/2D-ARRAY/blob/main/campusroute/test.cpp">Test suite</a></div>
+        <div class="actions"><a class="solid" target="_blank" rel="noopener noreferrer" href="https://github.com/anuragpathak1234/2D-ARRAY">View the code</a><a class="under" target="_blank" rel="noopener noreferrer" href="https://github.com/anuragpathak1234/2D-ARRAY/blob/main/campusroute/test.cpp">Test suite</a></div>
       </div>
       <div class="experiment">
         <div class="tabs" id="modes" role="group" aria-label="Choose a route">
@@ -85,22 +144,93 @@
         </div>
       </div>
     </article>
-    <section class="more">
-      <h2>Algorithm practice</h2>
-      <div><a href="https://github.com/anuragpathak1234/javadsa/blob/main/BInarySearch/src/SplitArrayLargestSum.java">Split array largest sum<span>Java · Binary search</span></a>
-      <a href="https://github.com/anuragpathak1234/CPPDSA/blob/main/NQeen.cpp">N-Queens<span>C++ · Backtracking</span></a>
-      <a href="https://github.com/anuragpathak1234/Striver-A-Z/blob/main/ArrayQuestion/RotateBy1.cpp">Rotate an array<span>C++ · Arrays</span></a></div>
-    </section>
-  </div>
-</main>
-<footer>
- <div class="wrap">
-   <h2>Get in touch</h2>
-   <div class="actions"><a class="solid" href="https://www.linkedin.com/in/anurag-pathak-690bb4381">Connect on LinkedIn</a><a class="under" href="./Anurag-Pathak.pdf">Résumé</a><a class="under" href="https://github.com/anuragpathak1234">GitHub</a></div>
-   <details><summary>About the demos and data</summary>
+
+      <section data-page="practice" hidden>
+        <div class="section-title"><h2>Algorithm practice</h2><span>3 examples</span></div>
+        <p class="muted">Open the source for each example on GitHub.</p>
+        <div class="resources">
+          <a href="https://github.com/anuragpathak1234/javadsa/blob/main/BInarySearch/src/SplitArrayLargestSum.java" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#code"/></svg><span>Split array largest sum<small>Java · Binary search</small></span><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#external"/></svg></a>
+          <a href="https://github.com/anuragpathak1234/CPPDSA/blob/main/NQeen.cpp" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#code"/></svg><span>N-Queens<small>C++ · Backtracking</small></span><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#external"/></svg></a>
+          <a href="https://github.com/anuragpathak1234/Striver-A-Z/blob/main/ArrayQuestion/RotateBy1.cpp" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#code"/></svg><span>Rotate an array<small>C++ · Arrays</small></span><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#external"/></svg></a>
+          <a href="https://github.com/anuragpathak1234/anuragpathak1234/tree/main/daily-projects" target="_blank" rel="noopener noreferrer" class="" ><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#folder"/></svg>Daily projects<svg class="ico" aria-hidden="true"><use href="./art/icons.svg#external"/></svg></a>
+        </div>
+      </section>
+      <section data-page="about" hidden>
+        <div class="bio">
+          <div>
+            <span class="available">Open to internships</span>
+            <h2>Hi, I’m Anurag.</h2>
+            <p>I’m a B.Tech Computer Science student at Lovely Professional University in Punjab. I’m looking for machine learning and software engineering internships.</p>
+            <p>I like experiments where a small change has a surprising result. In DigitLens, moving a handwritten 5 by one pixel makes a classifier see a 9.</p>
+          </div>
+          <figure class="art">
+      <svg id="sculpture" viewBox="0 0 540 435" role="img" aria-label="Pixel heights from an 8 by 8 handwritten digit"></svg>
+      <figcaption>
+        <div><strong>Handwritten digits</strong><small>Block height shows ink density</small></div>
+        <div id="selector" class="group" role="group" aria-label="Choose an image">
+          <button aria-pressed="true">5</button><button aria-pressed="false">8</button>
+          <button aria-pressed="false">3</button><button aria-pressed="false">7</button>
+        </div>
+      </figcaption>
+    </figure>
+        </div>
+        <div class="actions"><button class="solid" data-open="projects">Explore projects</button><button class="under" data-open="contact">Get in touch</button></div>
+        <details><summary>About the demos and data</summary>
    <p>The projects were developed with AI assistance. The route preview uses outputs from the C++ solver. DigitLens uses an image-level test split. Its measured accuracy may differ on new writers or touchscreen sketches.</p>
    <p>Digit images adapted from E. Alpaydin and C. Kaynak, 1998, <a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The previews visualize and shift the original pixels. Everything runs in this browser.</p></details>
- </div>
-</footer>
+      </section>
+      <section data-page="resume" hidden>
+        <div class="resume-head"><span class="paper" aria-hidden="true"><i></i><b>PDF</b></span><div><h2>Anurag Pathak</h2><p class="muted">Résumé · PDF · 1 page</p></div></div>
+        <div class="actions"><a class="solid" href="./Anurag-Pathak.pdf" target="_blank" rel="noopener">Open PDF</a><a class="under" href="./Anurag-Pathak.pdf" download>Download résumé</a></div>
+        <div class="summary">
+          <h3>Education</h3>
+          <p>B.Tech in Computer Science and Engineering<br>Lovely Professional University · In progress</p>
+          <h3>Project technologies</h3>
+          <p>Python, NumPy, scikit-learn, C++17, Java and JavaScript</p>
+          <h3>Featured work</h3>
+          <p><button class="text-link" data-open="digitlens">DigitLens</button> · Handwriting recognition and model evaluation</p>
+          <p><button class="text-link" data-open="campusroute">CampusRoute</button> · Shortest paths on a weighted grid</p>
+        </div>
+      </section>
+      <section data-page="contact" hidden>
+        <div class="resume-head"><span class="app app-mail" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#mail"/></svg></span><div><h2>Get in touch</h2><p class="muted">Machine learning and software internships</p></div></div>
+        <p>For internships or questions about these projects, reach me on LinkedIn.</p>
+        <div class="resources">
+          <a href="https://www.linkedin.com/in/anurag-pathak-690bb4381" target="_blank" rel="noopener noreferrer" class="" ><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#linkedin"/></svg>Connect on LinkedIn<svg class="ico" aria-hidden="true"><use href="./art/icons.svg#external"/></svg></a>
+          <a href="https://github.com/anuragpathak1234" target="_blank" rel="noopener noreferrer" class="" ><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#github"/></svg>Visit my GitHub<svg class="ico" aria-hidden="true"><use href="./art/icons.svg#external"/></svg></a>
+          <button data-action="copy"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#copy"/></svg><span id="copy-text" aria-live="polite">Copy portfolio link</span></button>
+        </div>
+      </section>
+      <section data-page="help" hidden>
+        <h2>Using this desktop</h2>
+        <div class="summary">
+          <h3>Explore</h3><p>Click or tap a folder once. Open Projects for the interactive demos. Use Back to return to the folder.</p>
+          <h3>Window controls</h3><p>Drag the title bar to move the window. The red button closes it, yellow minimizes it and green changes its size. Select Home in the dock to return.</p>
+          <h3>Shortcuts</h3><p>Press Ctrl or ⌘ + K to search. Escape dismisses menus. The terminal understands <code>help</code>, <code>ls</code> and <code>open projects</code>.</p>
+        </div>
+      </section>
+      <section data-page="terminal" class="console" hidden>
+        <div id="output" aria-live="polite"></div>
+        <form id="command-form"><label for="command">anurag ~ $</label><input id="command" type="text" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Portfolio command" maxlength="100"></form>
+      </section>
+    </div>
+    <div class="pathbar" data-drag><div id="path"></div><span id="hint"></span></div>
+  </section>
+</main>
+<nav class="dock" aria-label="Application dock">
+  <button type="button" data-open="home" class="dock-item" aria-label="Home"><span class="app app-files" aria-hidden="true"><svg viewBox="0 0 56 56" aria-hidden="true"><path d="M34 -3C27 9 25 17 24 28h8c-1 12 1 20 5 31H60V-3Z" fill="#f2fcff"/><path d="M16 13v7m24-7v7M12 34q15 13 32 0" stroke="#122e51" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg></span><span class="name">Home</span></button>
+<button type="button" data-open="projects" class="dock-item" aria-label="Projects"><span aria-hidden="true" class="folder fold-blue"><i></i><b><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#code"/></svg></b></span><span class="name">Projects</span></button>
+<button type="button" data-open="about" class="dock-item" aria-label="About Me"><span class="app app-note" aria-hidden="true"><i></i></span><span class="name">About Me</span></button>
+<button type="button" data-open="contact" class="dock-item" aria-label="Contact"><span class="app app-mail" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#mail"/></svg></span><span class="name">Contact</span></button>
+<button type="button" data-open="terminal" class="dock-item" aria-label="Terminal"><span class="app app-terminal" aria-hidden="true"><i>&gt;_</i></span><span class="name">Terminal</span></button>
+<span class="separator"></span><a href="https://github.com/anuragpathak1234" target="_blank" rel="noopener noreferrer" class="dock-item" aria-label="GitHub"><span class="app app-github" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#github"/></svg></span><span class="name">GitHub</span></a>
+<a href="https://www.linkedin.com/in/anurag-pathak-690bb4381" target="_blank" rel="noopener noreferrer" class="dock-item" aria-label="LinkedIn"><span class="app app-linkedin" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#linkedin"/></svg></span><span class="name">LinkedIn</span></a>
+
+</nav>
+<dialog id="search">
+  <div class="search-head"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#search"/></svg><input type="search" placeholder="Search files and projects" aria-label="Search files and projects" id="find"><button type="button" data-action="cancel" class="icon-btn" title="Close search" aria-label="Close search"><svg class="ico" aria-hidden="true"><use href="./art/icons.svg#close"/></svg></button></div>
+  <div id="matches"></div>
+</dialog>
+<noscript>Use <a href="./Anurag-Pathak.pdf">my résumé</a> or <a href="https://github.com/anuragpathak1234">GitHub</a> for a text version of the portfolio.</noscript>
 </body>
 </html>
