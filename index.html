@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anurag Pathak · Machine learning and software projects</title>
+<meta name="description" content="Computer science student at Lovely Professional University. Draw a digit, explore an ML failure and compare routes on a virtual campus.">
+<meta name="theme-color" content="#fafbf8">
+<meta property="og:title" content="Anurag Pathak · Interactive portfolio">
+<meta property="og:description" content="Explore two working projects in computer vision and graph algorithms.">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="preload" as="font" href="./fonts/space-grotesk.ttf" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script src="./examples.js" defer></script>
+<script src="./portfolio.js" defer></script>
+</head>
+<body id="top">
+<header class="wrap">
+  <a class="brand" href="#top"><img src="./mark.svg" alt="" width="37" height="37"><span>Anurag Pathak</span></a>
+  <nav aria-label="Main">
+    <a href="#work">Projects</a><a href="https://github.com/anuragpathak1234">GitHub</a>
+    <a class="contact" href="https://www.linkedin.com/in/anurag-pathak-690bb4381">LinkedIn</a>
+  </nav>
+</header>
+<main>
+  <section class="hero wrap">
+    <div>
+      <div class="kicker">Open to internships</div>
+      <h1>Anurag<br>Pathak<span>.</span></h1>
+      <p>I’m a computer science student at Lovely Professional University. I’m looking for internships in machine learning and software engineering.</p>
+      <div class="actions"><a class="solid" href="#work">Try my projects</a><a class="outline" href="./Anurag-Pathak.pdf">View résumé</a></div>
+    </div>
+    <figure class="art">
+      <svg id="sculpture" viewBox="0 0 540 435" role="img" aria-label="Pixel heights from an 8 by 8 handwritten digit"></svg>
+      <figcaption>
+        <div><strong>Handwritten digits</strong><small>Block height shows ink density</small></div>
+        <div id="selector" class="group" role="group" aria-label="Choose an image">
+          <button aria-pressed="true">5</button><button aria-pressed="false">8</button>
+          <button aria-pressed="false">3</button><button aria-pressed="false">7</button>
+        </div>
+      </figcaption>
+    </figure>
+  </section>
+  <div id="work" class="wrap">
+    <div class="divider"><h2>Selected projects</h2><span>Live experiments</span></div>
+    <article id="digitlens" class="project">
+      <div class="info">
+        <div class="eyebrow">Python · NumPy · scikit-learn</div>
+        <h3>DigitLens</h3>
+        <p class="question">What makes a 5 look like a 9?</p>
+        <p>Shift this digit one pixel right and four of its five closest matches change to nines. Turn on alignment and the model compares three positions before voting.</p>
+        <p>Across 360 held-out images, the shift cut accuracy from <strong>98.33% to 58.61%</strong>. Alignment restored the original score on this test.</p>
+        <div class="actions"><a class="solid" href="./digitlens/">Draw a digit</a><a class="under" href="https://github.com/anuragpathak1234/anuragpathak1234/tree/main/digitlens">Code &amp; results</a></div>
+      </div>
+      <div class="experiment">
+        <div class="tabs" role="group" aria-label="Digit experiment" id="stages">
+          <button aria-pressed="true">Original</button><button aria-pressed="false">Shift right</button><button aria-pressed="false">Align</button>
+        </div>
+        <div class="reading">
+          <svg id="query" viewBox="0 0 80 80" role="img" aria-label="Eight by eight input"></svg>
+          <div aria-live="polite"><span class="micro">Prediction</span><b id="prediction">5</b><span id="votes">5 of 5 votes</span></div>
+        </div>
+        <div class="micro">Nearest training images</div><div id="neighbors"></div>
+      </div>
+    </article>
+    <article id="campusroute" class="project">
+      <div class="info">
+        <div class="eyebrow">C++17 · Dijkstra’s algorithm</div>
+        <h3>CampusRoute</h3>
+        <p class="question">Would you walk six extra steps to avoid a crowd?</p>
+        <p>A crowded square costs five points on this fictional campus. Other squares cost one. Change the conditions to see when the cheapest route also becomes the shortest.</p>
+        <p>The C++ solver agreed with an independent Bellman–Ford implementation in <strong>1,500 comparisons</strong> across 500 random maps.</p>
+        <div class="actions"><a class="solid" href="https://github.com/anuragpathak1234/2D-ARRAY">View the code</a><a class="under" href="https://github.com/anuragpathak1234/2D-ARRAY/blob/main/campusroute/test.cpp">Test suite</a></div>
+      </div>
+      <div class="experiment">
+        <div class="tabs" id="modes" role="group" aria-label="Choose a route">
+          <button aria-pressed="true">Fewest steps</button><button aria-pressed="false">Lowest cost</button><button aria-pressed="false">Step-free</button>
+        </div>
+        <div class="metrics" aria-live="polite"><span id="steps"></span><span id="cost"></span></div>
+        <svg id="quad" viewBox="0 0 340 220" role="img" aria-label="Route from start to goal"></svg>
+        <div class="options">
+          <label><input type="checkbox" id="crowd">Clear crowd</label>
+          <label><input type="checkbox" id="stairs">Close stairs</label>
+          <label><input type="checkbox" id="lower">Close lower path</label>
+        </div>
+      </div>
+    </article>
+    <section class="more">
+      <h2>Algorithm practice</h2>
+      <div><a href="https://github.com/anuragpathak1234/javadsa/blob/main/BInarySearch/src/SplitArrayLargestSum.java">Split array largest sum<span>Java · Binary search</span></a>
+      <a href="https://github.com/anuragpathak1234/CPPDSA/blob/main/NQeen.cpp">N-Queens<span>C++ · Backtracking</span></a>
+      <a href="https://github.com/anuragpathak1234/Striver-A-Z/blob/main/ArrayQuestion/RotateBy1.cpp">Rotate an array<span>C++ · Arrays</span></a></div>
+    </section>
+  </div>
+</main>
+<footer>
+ <div class="wrap">
+   <h2>Get in touch</h2>
+   <div class="actions"><a class="solid" href="https://www.linkedin.com/in/anurag-pathak-690bb4381">Connect on LinkedIn</a><a class="under" href="./Anurag-Pathak.pdf">Résumé</a><a class="under" href="https://github.com/anuragpathak1234">GitHub</a></div>
+   <details><summary>About the demos and data</summary>
+   <p>The projects were developed with AI assistance. The route preview uses outputs from the C++ solver. DigitLens uses an image-level test split. Its measured accuracy may differ on new writers or touchscreen sketches.</p>
+   <p>Digit images adapted from E. Alpaydin and C. Kaynak, 1998, <a href="https://doi.org/10.24432/C50P49">Optical Recognition of Handwritten Digits</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The previews visualize and shift the original pixels. Everything runs in this browser.</p></details>
+ </div>
+</footer>
+</body>
+</html>
