@@ -37,13 +37,18 @@ button .ico,a .ico{pointer-events:none}
 .window::after{position:absolute;content:"";inset:0;pointer-events:none;z-index:4;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff54}
 .window.is-away{scale:.82;opacity:0;pointer-events:none}
 .window.maximized{width:calc(100% - 20px);height:calc(100% - 14px);top:50%!important;left:50%!important}
-.traffic{position:absolute;top:0;left:0;z-index:3;height:var(--title);width:var(--sidew);padding-left:19px;gap:8px}
+.traffic{position:absolute;top:0;left:0;z-index:3;height:var(--title);width:var(--sidew);padding-left:12px;user-select:none}
 [data-drag]{touch-action:none;cursor:grab;user-select:none}
 [data-drag]:active{cursor:grabbing}
-.traffic button{display:grid;place-items:center;width:14px;height:14px;border-radius:50%;color:transparent;font:700 13px/13px Arial,sans-serif;box-shadow:inset 0 0 0 1px #1b112614;background:#ff5e58}
-.traffic button:nth-child(2){background:#ffbd2e}
-.traffic button:nth-child(3){background:#27c841}
+/* The whole button accepts clicks. Only the small circle is painted. */
+.traffic button{position:relative;display:grid;place-items:center;flex:0 0 28px;height:36px;border-radius:5px;cursor:pointer;color:transparent;font:700 13px/13px Arial,sans-serif}
+.traffic button span{display:grid;place-items:center;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px #1b112614;background:#ff5e58;pointer-events:none}
+.traffic [data-action=minimize] span{background:#ffbd2e}
+.traffic [data-action=maximize] span{background:#27c841}
 .traffic:hover button,.traffic button:focus-visible{color:#291800b5}
+.traffic button::after{content:attr(aria-label);display:none;position:absolute;left:0;top:100%;padding:5px 10px;border-radius:9px;background:#191b30;color:#fff;border:1px solid #ffffff40;box-shadow:0 3px 10px #11153433;white-space:nowrap;font:600 12px/1.4 DM,system-ui,sans-serif;pointer-events:none}
+.traffic button:focus-visible::after{display:block}
+@media(hover:hover){.traffic button:hover::after{display:block}}
 #sidebar{grid-column:1;grid-row:1/4;background:var(--side);border-right:1px solid var(--edge);padding:var(--title) 11px 14px;overflow-y:auto;scrollbar-width:thin;user-select:none}
 .side-label{color:var(--sub);font-size:.77rem;font-weight:600;padding:10px 10px 6px}
 .side-item+.side-label{padding-top:22px}
@@ -225,9 +230,10 @@ noscript a{text-decoration:underline}
  #sidebar{display:none;position:absolute;top:var(--title);bottom:0;left:0;width:198px;z-index:2;background:var(--bar);box-shadow:10px 15px 24px #060a291f;padding:7px 12px 14px}
  .show-side #sidebar{display:block}
  .toolbar,.pane,.pathbar{grid-column:1}
- .toolbar{padding:0 12px 0 82px}
+ .toolbar{padding:0 12px 0 88px}
  .toolbar [data-action=sidebar]{display:flex}
- .traffic{gap:6px;padding-left:13px;width:80px}
+ .traffic{padding-left:8px;width:86px}
+ .traffic button{flex-basis:26px}
  .menubar{padding:0 12px;gap:5px}
  .menubar button{padding:0 7px}
  .dock{bottom:max(10px,env(safe-area-inset-bottom));gap:10px;padding:8px 11px 12px}
@@ -254,7 +260,6 @@ noscript a{text-decoration:underline}
  #location{font-size:.99rem;margin-left:5px}
  .toolbar [data-action=forward]{display:none}
  .traffic button{color:#2b172380}
- .traffic{gap:7px}
  .pane>[data-page]{padding:15px}
  .popover{max-height:70dvh}
  .resume-head h2{font-size:1.36rem}
@@ -264,8 +269,9 @@ noscript a{text-decoration:underline}
  #clock{font-size:.73rem}
  .toolbar .icon-btn{min-width:29px}
  .pane>[data-page]{padding:12px}
- .traffic{padding-left:10px;gap:5px;width:67px}
- .toolbar{padding-left:68px}
+ .traffic{padding-left:4px;width:76px}
+ .traffic button{flex-basis:24px}
+ .toolbar{padding-left:78px}
 }
 @media(max-height:650px) and (min-width:876px){
  :root{--top:32px;--bottom:78px;--title:44px;--pad:15px;--foot:28px}

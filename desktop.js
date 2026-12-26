@@ -52,9 +52,8 @@
   let commandIndex = 0;
   function maximize(enabled) {
     box.classList.toggle("maximized", enabled);
-    const control = q('[data-action="maximize"]');
+    const control = q('.traffic [data-action="maximize"]');
     tools.maximize = enabled ? "Restore window size" : "Maximize window";
-    control.title = tools.maximize;
     control.setAttribute("aria-label", tools.maximize);
   }
   function theme(dark) {
