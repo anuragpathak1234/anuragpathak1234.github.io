@@ -15,7 +15,7 @@
     campusroute: ["CampusRoute","folder","campus route map c++ algorithms"],
     about: ["About Me","about","skills education student"],
     practice: ["Practice","code","java c++ dsa algorithms coding"],
-    resume: ["Résumé","resume","resume cv pdf download"],
+    resume: ["Résumé","resume","resume cv pdf download java backend spring boot postgresql studyvault study cache replay lab slot finder rest api"],
     contact: ["Contact","mail","links linkedin github"],
     terminal: ["Terminal","terminal","shell commands"],
     help: ["Help","about","instructions shortcuts"]
@@ -265,8 +265,8 @@
     if (cmd==="clear") output.textContent="";
     else if (cmd==="help") print("ls • whoami • skills • pwd • date • clear • exit\nOpen a folder with open projects or cd practice.\nTry open digitlens or open campusroute.");
     else if (cmd==="ls" || cmd==="dir") print("projects/  practice/  about.txt  resume.pdf  contact/");
-    else if (cmd==="whoami") print("Anurag Pathak • B.Tech CSE at Lovely Professional University\nOpen to machine learning and software engineering internships.");
-    else if (cmd==="skills") print("Python · C++ · Java · JavaScript · NumPy · scikit-learn · Git");
+    else if (cmd==="whoami") print("Anurag Pathak • B.Tech CSE at Lovely Professional University\nLearning Java backend development and looking for a backend internship.");
+    else if (cmd==="skills") print("Java · SQL · Python · C++ · Git\nLearning Spring Boot, REST APIs, Spring Data JPA and PostgreSQL.");
     else if (cmd==="pwd") print("/home/anurag");
     else if (cmd==="date") print(new Date().toLocaleString("en-IN",{timeZone:"Asia/Kolkata"})+" IST");
     else if (cmd==="cd .." || cmd==="cd" || cmd==="exit") show("home");
